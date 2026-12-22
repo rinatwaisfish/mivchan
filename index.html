@@ -58,6 +58,9 @@ body.norec .recrow{display:none}
 .finish button{font-size:20px;padding:12px 28px}
 .saved{font-size:14px;color:var(--muted)}
 
+input.blank{font:inherit;font-size:.95em;width:9em;max-width:60%;border:none;border-bottom:2px solid var(--teal,#1f8a83);background:#f4fbf9;border-radius:6px 6px 0 0;padding:1px 6px;margin:0 2px;text-align:center}
+input.blank:focus{outline:2px solid #f3b48b;background:#fff}
+
 .brand{display:flex;justify-content:center;padding:14px 10px 0}
 .brand img{height:84px;width:auto}
 header .logo{height:40px;width:auto}
@@ -144,7 +147,10 @@ function addField(el,k,aria){el.dataset.k=k;if(aria)el.setAttribute('aria-label'
 function sentSpan(s){
   const sp=document.createElement('span');sp.className='s';sp.tabIndex=0;
   const idx=S.length;const rec={s:Math.max(0,s.s-0.15),e:s.e+0.1,el:sp,words:[]};S.push(rec);
-  s.words.forEach((w,k)=>{const we=document.createElement('span');we.className='w';we.textContent=w.t;sp.appendChild(we);if(k<s.words.length-1)sp.appendChild(document.createTextNode(' '));rec.words.push({s:w.s,e:w.e,el:we});
+  s.words.forEach((w,k)=>{
+    if(w.blank){const bi=document.createElement('input');bi.className='blank';bi.type='text';bi.autocomplete='off';addField(bi,w.blank,'השלמה '+w.blank.split('_b').pop());
+      bi.addEventListener('click',ev=>ev.stopPropagation());bi.addEventListener('keydown',ev=>ev.stopPropagation());sp.appendChild(bi);if(k<s.words.length-1)sp.appendChild(document.createTextNode(' '));return;}
+    const we=document.createElement('span');we.className='w';we.textContent=w.t;sp.appendChild(we);if(k<s.words.length-1)sp.appendChild(document.createTextNode(' '));rec.words.push({s:w.s,e:w.e,el:we});
     we.addEventListener('click',ev=>{ev.stopPropagation();playFrom(idx,Math.max(0,w.s-0.05));});});
   sp.addEventListener('click',()=>playFrom(idx));
   sp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){playFrom(idx);}});
@@ -180,6 +186,7 @@ function makeAns(a,u){
   if(a.kind==='text'){const ta=document.createElement('textarea');ta.rows=a.rows||4;addField(ta,a.id,'תשובה '+a.label);w.appendChild(ta);}
   if(a.kind==='order'){const p=document.createElement('div');p.className='help';p.textContent='בחרו ליד כל פריט את מקומו בסדר (1 = הראשון).';w.appendChild(p);}
   if(a.kind==='table'){const p=document.createElement('div');p.className='help';p.textContent='ממלאים את התשובות בתאים הריקים בטבלה שלמעלה.';w.appendChild(p);}
+  if(a.kind==='blanks'){const p=document.createElement('div');p.className='help';p.textContent='כותבים את המילה החסרה בכל תיבה בתוך הקטע שלמעלה.';w.appendChild(p);}
   recRow(a,w);return w;
 }
 // tables: group consecutive rows
@@ -270,6 +277,7 @@ async function buildAnsHtml(name){
   for(const x of ANS){const a=x.a;h+=`<div style="background:#fff;border-radius:12px;padding:10px 16px;margin:12px 0"><h3 style="margin:4px 0;color:#1f8a83">${esc(a.label)}</h3>`;
     if(a.kind==='text'){const v=val(a.id);h+=v.trim()?`<p style="white-space:pre-wrap">${esc(v)}</p>`:'<p style="color:#999">(לא נכתבה תשובה)</p>';}
     if(a.kind==='order'){const it=a.items.map((ix,n)=>({t:UNITS[ix].text,v:val(a.id+'_'+n)}));h+='<ol>'+it.slice().sort((p,q)=>(+p.v||99)-(+q.v||99)).map(o=>`<li>${esc(o.t)}${o.v?'':' <i style="color:#c00">(לא סומן)</i>'}</li>`).join('')+'</ol>';}
+    if(a.kind==='blanks'){h+=a.units.map(ui=>'<p>'+UNITS[ui].sents.map(s=>s.words.map(w=>w.blank?(val(w.blank).trim()?'<b style="color:#1f8a83;text-decoration:underline">'+esc(val(w.blank))+'</b>':'<span style="color:#c00">_____</span>'):esc(w.t)).join(' ')).join(' ')+'</p>').join('');}
     if(a.kind==='table'){const rows=TBL[x.u.tbl].map(i=>UNITS[i]);h+='<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">';
       rows.forEach((r,ri)=>{h+='<tr>'+r.cells.map((c,ci)=>{const tag=ri===0?'th':'td';if(c.trim())return `<${tag}>${esc(c)}</${tag}>`;return `<${tag} style="background:#f4fbf9">${esc(val(a.id+'_'+ri+'_'+ci))}</${tag}>`;}).join('')+'</tr>';});h+='</table>';}
     if(RECS[a.id]){h+=`<p>🎤 תשובה מוקלטת:<br><audio controls src="${await b64(RECS[a.id])}"></audio></p>`;}
