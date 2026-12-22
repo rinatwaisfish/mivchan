@@ -99,7 +99,7 @@ footer.credit{text-align:center;color:var(--muted);font-size:14px;padding:18px 1
   <div class="note">לחיצה על משפט משמיעה אותו בקול המורה, לחיצה על מילה מתחילה ממנה. מקשים (כשלא כותבים בתיבה): רווח עצירה/המשך, חץ ימינה משפט קודם, חץ שמאלה משפט הבא. התשובות נשמרות אוטומטית בדפדפן; בסיום לוחצים "סיום ושליחה למורה".</div>
   <div class="who"><label>שם התלמיד/ה: <input id="sname" autocomplete="off"></label>
   <label class="help" id="recwrap"><input type="checkbox" id="recok" checked> התאמה: הקלטת תשובות בעל פה</label>
-  <span id="savedmsg" class="saved"></span></div>
+  <span id="savedmsg" class="saved"></span> <span id="drivemsg" class="saved"></span> <button id="restore" type="button" class="help" title="שחזור התשובות שנשמרו בדרייב (מחשב שנכבה)">♻ שחזור ממחשב אחר</button></div>
   <div id="exam"></div>
   <div class="finish"><button class="main" id="finish">סיום ושליחה למורה</button></div>
 </main>
@@ -297,6 +297,42 @@ async function submitAns(final){
 }
 document.getElementById('save').onclick=()=>submitAns(false);document.getElementById('finish').onclick=()=>submitAns(true);
 window.__exam={S,ANS,FIELDS,buildAnsHtml,updCount};
+
+let dirty=false;const markDirty=()=>{dirty=true;};
+FIELDS.forEach(f=>f.addEventListener('input',markDirty));
+{const _ip=idbPut,_id=idbDel;idbPut=function(k,v){_ip(k,v);dirty=true;};idbDel=function(k){_id(k);dirty=true;};}
+const dmsg=document.getElementById('drivemsg');
+const hm=()=>new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+let drafting=false;
+async function draftSave(){
+  if(!dirty||drafting)return;const name=sname.value.trim();if(!name)return;
+  drafting=true;dirty=false;
+  try{const recs={};for(const k in RECS){if(RECS[k])recs[k]=await b64(RECS[k]);}
+    const st={};FIELDS.forEach(f=>{if(f.value)st[f.dataset.k]=f.value;});
+    const r=await fetch(CFG.submitUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'draft',id:CFG.id,pass:CFG.pass,name,state:st,recs})});
+    const j=await r.json();if(!j.ok)throw new Error(j.err);dmsg.textContent='☁ נשמר בדרייב '+hm();
+  }catch(e){dirty=true;dmsg.textContent='☁ השמירה לדרייב נכשלה ('+hm()+'), התשובות שמורות במחשב';}
+  drafting=false;
+}
+setInterval(draftSave,180000);
+document.getElementById('finish').addEventListener('click',()=>{dirty=false;});
+document.getElementById('restore').onclick=async()=>{
+  const name=sname.value.trim();if(!name){alert('נא למלא קודם את השם בדיוק כמו שנכתב במחשב הקודם');sname.focus();return;}
+  const code=prompt('שחזור תשובות של '+name+' מהדרייב.\nהמורה מקלידה כאן את קוד המורה:');if(!code)return;
+  dmsg.textContent='משחזר…';
+  try{const r=await fetch(CFG.submitUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'restore',id:CFG.id,pass:CFG.pass,name,code})});
+    const j=await r.json();
+    if(!j.ok){dmsg.textContent='';alert(j.err==='code'?'קוד המורה שגוי.':j.err==='nodraft'?'לא נמצאה שמירה בשם הזה. בדקו שהשם כתוב בדיוק כמו קודם.':j.err==='locked'?'יותר מדי ניסיונות. נסו בעוד 10 דקות.':'השחזור נכשל.');return;}
+    if(!confirm('נמצאה שמירה מ-'+j.saved+'. לטעון אותה? (מה שכתוב כרגע במחשב הזה יוחלף)'))return;
+    FIELDS.forEach(f=>{if(f===sname)return;const v=j.state[f.dataset.k]||'';f.value=v;store[f.dataset.k]=v;});
+    localStorage.setItem(LS,JSON.stringify(store));
+    for(const k of Object.keys(RECS)){delete RECS[k];idbDel(k);}
+    for(const k in (j.recs||{})){const b=await (await fetch(j.recs[k])).blob();RECS[k]=b;idbPut(k,b);}
+    ANS.forEach(x=>x.el._show&&x.el._show());updCount();dirty=false;
+    dmsg.textContent='♻ שוחזר מהדרייב '+hm();alert('התשובות שוחזרו. אפשר להמשיך.');
+  }catch(e){dmsg.textContent='';alert('אין חיבור לשרת. נסו שוב.');}
+};
+window.__exam.draftSave=draftSave;
 
 }
 </script>
