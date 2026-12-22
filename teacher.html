@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>העלאת מבחן – מבחן מתוקשב</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#fbf7ef;--ink:#23343a;--teal:#1f8a83;--mint:#d9f2ec;--peach:#ffd9c2;--lav:#e7e2f7;--muted:#6b7b80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:18px;line-height:1.6}
+.brand{display:flex;justify-content:center;padding:14px 10px 0}
+.brand img{height:84px;width:auto}
+form,.done{max-width:640px;margin:20px auto;background:#fff;border-radius:20px;padding:24px 28px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+h1{color:var(--teal);margin:0 0 4px;font-size:26px}
+.help{font-size:15px;color:var(--muted)}
+.note{background:var(--lav);border-radius:14px;padding:10px 16px;font-size:15px;color:#3d3561;margin:14px 0}
+label{display:block;margin-top:16px;font-weight:600;font-size:17px}
+label .help{font-weight:400;display:block}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;font:inherit;border:1px solid #cfd8da;border-radius:12px;padding:8px 12px;margin-top:4px;background:#fff}
+input:focus,textarea:focus{outline:3px solid var(--peach);border-color:var(--teal)}
+input[type=file]{margin-top:6px;font-size:16px;width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400}
+.chk input{width:22px;height:22px}
+button{font:inherit;font-size:19px;border:0;border-radius:12px;padding:12px 18px;background:var(--teal);color:#fff;cursor:pointer;width:100%;margin-top:22px;min-height:48px}
+button:disabled{opacity:.6;cursor:wait}
+.err{color:#b3412a;min-height:1.5em;margin-top:10px}
+.bar{height:10px;background:var(--mint);border-radius:6px;overflow:hidden;margin-top:12px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.done{display:none;text-align:center}
+.done h2{color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:18px 10px 26px}
+.ltr{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<div class="brand"><img src="assets/logo.png" alt="אולפנית בני עקיבא חדרה – מבשרת ברוך"></div>
+<form id="f" autocomplete="off">
+  <h1>העלאת מבחן להקראה</h1>
+  <div class="help">מעלים את קובץ המבחן ואת ההקלטה שלך. המבחן מסונכרן להקלטה ועולה לאתר, ותקבלי למייל קישור לבדיקה לפני שנותנים לתלמידות.</div>
+  <div class="note">הקבצים נשמרים רק בדרייב של בית הספר ולא מתפרסמים. ההקלטה צריכה להקריא את המבחן מילה במילה, לפי הסדר.</div>
+  <label>קוד העלאה<span class="help">מקבלים מרכזת התקשוב.</span><input id="code" type="password" required maxlength="60"></label>
+  <label>שם המורה<input id="tname" type="text" required maxlength="60"></label>
+  <label>מייל בית הספר<span class="help">לכאן יגיע הקישור, וגם תשובות התלמידות.</span><input id="temail" type="email" required class="ltr" placeholder="name@mev.org.il" pattern="[^@\s]+@mev\.org\.il"></label>
+  <label>שם המבחן<input id="ename" type="text" required maxlength="90" placeholder="למשל: מבחן בנביא – יא׳"></label>
+  <label>קובץ המבחן<span class="help">Word (מומלץ) או PDF.</span><input id="doc" type="file" required accept=".docx,.doc,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"></label>
+  <label>הקלטת המבחן<span class="help">אפשר כמה קבצים (למשל חלק א׳ וחלק ב׳), עד 4. בוחרים אותם יחד, לפי הסדר.</span><input id="rec" type="file" required multiple accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus,.aac,.amr,video/mp4"></label>
+  <label>סיסמה למבחן<span class="help">התלמידות יקלידו אותה כדי לפתוח את המבחן. לפחות 4 תווים.</span><input id="pass" type="text" required minlength="4" maxlength="40" class="ltr"></label>
+  <label class="chk"><input id="acc" type="checkbox"> גרסת התאמות: התלמידות יכולות גם להקליט תשובות בעל פה</label>
+  <label>הערות (לא חובה)<textarea id="note" rows="2" maxlength="1000" placeholder="למשל: שאלה 4 לא מוקראת בהקלטה"></textarea></label>
+  <button id="btn" type="submit">העלאה</button>
+  <div class="bar" id="bar"><i id="bari"></i></div>
+  <div class="err" id="err" role="alert"></div>
+</form>
+<div class="done" id="done">
+  <h2>המבחן התקבל ✓</h2>
+  <p>תקבלי מייל עם קישור לבדיקה כשהוא יהיה מוכן, בדרך כלל עוד באותו יום.</p>
+  <p class="help">מספר העלאה: <span id="jid" class="ltr"></span></p>
+</div>
+<footer>נבנה ע"י רינת והארק</footer>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyLwUJh6FFfmYPGnxrZZmdUoiMU_ivkUM3IITEkSLy84K_VKvyFL9eNqEhZsKkt7U8PFQ/exec';
+const MAX=40*1024*1024;
+const ERRS={code:'קוד ההעלאה לא נכון.',locked:'יותר מדי ניסיונות. נא לחכות 10 דקות.',teacherEmail:'צריך מייל של בית הספר (@mev.org.il).',pass:'הסיסמה קצרה מדי.',files:'צריך קובץ מבחן אחד ובין 1 ל-4 הקלטות.',size:'הקבצים גדולים מדי (עד 40MB ביחד).',busy:'הרבה העלאות כרגע. נא לנסות שוב בעוד שעה.'};
+const $=id=>document.getElementById(id);
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(f);});
+$('f').onsubmit=async ev=>{
+  ev.preventDefault();$('err').textContent='';
+  const doc=$('doc').files[0],recs=[...$('rec').files];
+  if(!doc||!recs.length){$('err').textContent=ERRS.files;return;}
+  if(recs.length>4){$('err').textContent=ERRS.files;return;}
+  const total=doc.size+recs.reduce((a,f)=>a+f.size,0);
+  if(total>MAX){$('err').textContent=ERRS.size;return;}
+  if(!/^[^@\s]+@mev\.org\.il$/i.test($('temail').value.trim())){$('err').textContent=ERRS.teacherEmail;return;}
+  $('btn').disabled=true;$('btn').textContent='מעלה… לא לסגור את הדף';$('bar').style.display='block';$('bari').style.width='15%';
+  try{
+    const files=[{role:'exam',name:doc.name,mime:doc.type,b64:await b64(doc)}];
+    for(const r of recs)files.push({role:'rec',name:r.name,mime:r.type,b64:await b64(r)});
+    $('bari').style.width='45%';
+    const t=setInterval(()=>{const w=parseFloat($('bari').style.width);if(w<92)$('bari').style.width=(w+3)+'%';},800);
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submitJob',code:$('code').value.trim(),
+      teacherName:$('tname').value.trim(),teacherEmail:$('temail').value.trim().toLowerCase(),examName:$('ename').value.trim(),
+      pass:$('pass').value.trim(),acc:$('acc').checked,note:$('note').value.trim(),files})});
+    clearInterval(t);
+    const j=await res.json();
+    if(!j.ok)throw new Error(ERRS[j.err]||'שגיאה בשרת. נא לנסות שוב.');
+    $('bari').style.width='100%';$('f').style.display='none';$('done').style.display='block';$('jid').textContent=j.jobId;
+  }catch(e){
+    $('err').textContent=e.message&&!/fetch|network/i.test(e.message)?e.message:'אין חיבור לשרת. נא לבדוק אינטרנט ולנסות שוב.';
+    $('btn').disabled=false;$('btn').textContent='העלאה';$('bar').style.display='none';
+  }
+};
+</script>
+</body>
+</html>
