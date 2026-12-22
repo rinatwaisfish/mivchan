@@ -61,6 +61,9 @@ body.norec .recrow{display:none}
 input.blank{font:inherit;font-size:.95em;width:9em;max-width:60%;border:none;border-bottom:2px solid var(--teal,#1f8a83);background:#f4fbf9;border-radius:6px 6px 0 0;padding:1px 6px;margin:0 2px;text-align:center}
 input.blank:focus{outline:2px solid #f3b48b;background:#fff}
 
+.wordbank{border:2.5px solid var(--teal);border-radius:14px;padding:10px 16px;margin:12px 0;background:#fff;font-weight:600}
+.tf{margin:6px 0;font-size:18px}.tf select{font:inherit;font-size:18px;padding:4px 10px;border:2px solid var(--teal);border-radius:10px;background:#f4fbf9}
+
 .brand{display:flex;justify-content:center;padding:14px 10px 0}
 .brand img{height:84px;width:auto}
 header .logo{height:40px;width:auto}
@@ -183,6 +186,8 @@ function recRow(a,w){
 function makeAns(a,u){
   const w=document.createElement('div');w.className='ans';const entry={a,el:w,u};ANS.push(entry);
   const lb=document.createElement('label');lb.className='lbl';lb.textContent='תשובה – '+a.label;w.appendChild(lb);
+  if(a.tf){const tw=document.createElement('div');tw.className='tf';tw.innerHTML='<span>המשפט:</span> ';const sel=document.createElement('select');sel.innerHTML='<option value="">בחרי</option><option>נכון</option><option>לא נכון</option>';addField(sel,a.id+'_tf','נכון או לא נכון '+a.label);tw.appendChild(sel);w.appendChild(tw);
+    const tl=document.createElement('div');tl.className='help';tl.textContent='אם המשפט לא נכון – כתבי את התיקון:';w.appendChild(tl);}
   if(a.kind==='text'){const ta=document.createElement('textarea');ta.rows=a.rows||4;addField(ta,a.id,'תשובה '+a.label);w.appendChild(ta);}
   if(a.kind==='order'){const p=document.createElement('div');p.className='help';p.textContent='בחרו ליד כל פריט את מקומו בסדר (1 = הראשון).';w.appendChild(p);}
   if(a.kind==='table'){const p=document.createElement('div');p.className='help';p.textContent='ממלאים את התשובות בתאים הריקים בטבלה שלמעלה.';w.appendChild(p);}
@@ -210,7 +215,7 @@ UNITS.forEach((u,i)=>{
     return;
   }
   curTable=null;
-  const d=document.createElement('div');d.className='u k-'+u.kind;box.appendChild(d);
+  const d=document.createElement('div');d.className='u k-'+u.kind+(u.box?' wordbank':'');box.appendChild(d);
   if(u.kind==='img'){d.textContent='🖼 '+u.text;}
   u.sents.forEach(s=>{d.appendChild(sentSpan(s));d.appendChild(document.createTextNode(' '));});
   if(u.ordOf){const o=document.createElement('span');o.className='ord';const sel=document.createElement('select');addField(sel,u.ordOf.id+'_'+u.ordN,'מקום בסדר');const N=u.ordOf.items.length;sel.innerHTML='<option value="">מקום</option>'+Array.from({length:N},(_,k)=>`<option>${k+1}</option>`).join('');o.appendChild(sel);d.prepend(o);}
@@ -275,6 +280,7 @@ const val=k=>{const f=FIELDS.find(f=>f.dataset.k===k);return f?f.value:'';};
 async function buildAnsHtml(name){
   let h=`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>תשובות – ${esc(name)}</title><body style="font-family:Arial,sans-serif;max-width:800px;margin:20px auto;line-height:1.7;background:#fbf7ef;color:#23343a"><h1 style="color:#1f8a83">${esc(CFG.examName)} – תשובות</h1><p><b>שם:</b> ${esc(name)}<br><b>נשמר:</b> ${new Date().toLocaleString('he-IL')}</p>`;
   for(const x of ANS){const a=x.a;h+=`<div style="background:#fff;border-radius:12px;padding:10px 16px;margin:12px 0"><h3 style="margin:4px 0;color:#1f8a83">${esc(a.label)}</h3>`;
+    if(a.tf){const t=val(a.id+'_tf');h+=t?`<p><b>סימון:</b> ${esc(t)}</p>`:'<p style="color:#c00">(לא סומן נכון / לא נכון)</p>';}
     if(a.kind==='text'){const v=val(a.id);h+=v.trim()?`<p style="white-space:pre-wrap">${esc(v)}</p>`:'<p style="color:#999">(לא נכתבה תשובה)</p>';}
     if(a.kind==='order'){const it=a.items.map((ix,n)=>({t:UNITS[ix].text,v:val(a.id+'_'+n)}));h+='<ol>'+it.slice().sort((p,q)=>(+p.v||99)-(+q.v||99)).map(o=>`<li>${esc(o.t)}${o.v?'':' <i style="color:#c00">(לא סומן)</i>'}</li>`).join('')+'</ol>';}
     if(a.kind==='blanks'){h+=a.units.map(ui=>'<p>'+UNITS[ui].sents.map(s=>s.words.map(w=>w.blank?(val(w.blank).trim()?'<b style="color:#1f8a83;text-decoration:underline">'+esc(val(w.blank))+'</b>':'<span style="color:#c00">_____</span>'):esc(w.t)).join(' ')).join(' ')+'</p>').join('');}
