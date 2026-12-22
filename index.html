@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>מבחן מתוקשב – אולפנית מבשרת ברוך</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#fbf7ef;--ink:#23343a;--teal:#1f8a83;--mint:#d9f2ec;--peach:#ffd9c2;--lav:#e7e2f7;--muted:#6b7b80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:21px;line-height:1.75}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--mint);padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+header h1{font-size:19px;margin:0 0 0 auto;color:var(--teal)}
+button{font:inherit;font-size:17px;border:0;border-radius:12px;padding:9px 16px;background:var(--mint);color:var(--ink);cursor:pointer;min-height:44px}
+button:hover{filter:brightness(.95)}
+button.main{background:var(--teal);color:#fff;min-width:110px}
+select{font:inherit;font-size:17px;border-radius:10px;padding:6px;border:1px solid #cfd8da;background:#fff}
+main{max-width:860px;margin:20px auto 80px;padding:0 20px}
+.note{background:var(--lav);border-radius:14px;padding:10px 16px;font-size:16px;color:#3d3561;margin-bottom:18px}
+.part{background:#fff;border-radius:18px;padding:18px 24px;margin:18px 0;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.u{margin:6px 0}
+.u.k-h{font-weight:700;font-size:23px;color:var(--teal)}
+.u.k-q{font-weight:700;margin-top:18px}
+.u.k-l{padding-right:28px}
+.u.k-l::before{content:"• ";color:var(--teal)}
+.u.k-img{color:var(--muted);font-size:16px;border:1px dashed #cfd8da;border-radius:10px;padding:6px 12px;display:inline-block}
+table.et{border-collapse:collapse;width:100%;background:#fcfdfd;margin:8px 0}
+table.et th,table.et td{border:1px solid #cfd8da;padding:6px 8px;vertical-align:top;font-size:19px;text-align:right}
+table.et th{background:var(--mint);font-weight:600}
+table.et input{width:100%;font:inherit;font-size:18px;border:1px solid #dfe6e7;border-radius:8px;padding:4px 8px;background:#fff}
+table.et input:focus{outline:3px solid var(--peach);border-color:var(--teal)}
+.s{border-radius:8px;padding:1px 2px;cursor:pointer;transition:background .15s}
+.s:hover{background:var(--mint)}
+.s.cur{background:var(--peach)}
+.w{border-radius:5px}
+.w.cur{background:#f6a77d;color:#1b1b1b}
+.w:hover{text-decoration:underline;text-decoration-color:var(--teal)}
+.help{font-size:15px;color:var(--muted)}
+.ans{background:#f4fbf9;border:2px dashed #a9dccf;border-radius:14px;padding:10px 14px;margin:8px 0 16px}
+.ans label.lbl{display:block;font-size:15px;color:var(--teal);font-weight:600;margin-bottom:4px}
+.ans textarea{width:100%;font:inherit;font-size:19px;line-height:1.6;border:1px solid #cfd8da;border-radius:10px;padding:8px 12px;background:#fff;resize:vertical}
+.ans textarea:focus,.ord select:focus{outline:3px solid var(--peach);border-color:var(--teal)}
+.recrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.recrow button{font-size:15px;min-height:38px;padding:6px 12px}
+.recrow button.rec{background:var(--peach)}
+.recrow button.rec.on{background:#e8603c;color:#fff}
+.recrow audio{height:36px;max-width:100%}
+.recrow .tm{font-size:14px;color:var(--muted)}
+body.norec .recrow{display:none}
+.ord{display:inline-flex;align-items:center;margin-left:8px}
+.ord select{font-size:16px;padding:2px 6px;border-radius:8px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+.who input{font:inherit;font-size:19px;border:1px solid #cfd8da;border-radius:10px;padding:4px 10px}
+.badge{font-size:15px;background:var(--lav);border-radius:10px;padding:4px 10px}
+.badge.over{background:#ffd0c4}
+.finish{text-align:center;margin:30px 0}
+.finish button{font-size:20px;padding:12px 28px}
+.saved{font-size:14px;color:var(--muted)}
+
+.brand{display:flex;justify-content:center;padding:14px 10px 0}
+.brand img{height:84px;width:auto}
+header .logo{height:40px;width:auto}
+footer.credit{text-align:center;color:var(--muted);font-size:14px;padding:18px 10px 26px}
+#gate{max-width:460px;margin:30px auto;background:#fff;border-radius:20px;padding:24px 28px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+#gate h2{color:var(--teal);margin:0 0 6px;font-size:24px}
+#gate label{display:block;margin-top:14px;font-size:17px}
+#gate input{width:100%;font:inherit;font-size:20px;border:1px solid #cfd8da;border-radius:12px;padding:8px 12px;margin-top:4px;direction:ltr;text-align:center}
+#gate button{width:100%;margin-top:20px}
+#gate .err{color:#b3412a;min-height:1.6em;font-size:16px;margin-top:8px}
+#app{display:none}
+</style>
+</head>
+<body>
+<div id="gatewrap">
+  <div class="brand"><img src="assets/logo.png" alt="אולפנית בני עקיבא חדרה – מבשרת ברוך"></div>
+  <form id="gate" autocomplete="off">
+    <h2>מבחן מתוקשב</h2>
+    <div class="help">מקלידים את קוד המבחן ואת הסיסמה שהמורה נתנה.</div>
+    <label>קוד מבחן<input id="gid" required maxlength="16" inputmode="latin" autocapitalize="off" spellcheck="false"></label>
+    <label>סיסמה<input id="gpass" required maxlength="40" type="password"></label>
+    <button class="main" id="gbtn" type="submit">כניסה למבחן</button>
+    <div class="err" id="gerr" role="alert"></div>
+  </form>
+</div>
+<div id="app">
+<header><img class="logo" src="assets/logo.png" alt="">
+  <h1 id="ttl"></h1>
+  <button id="prev" title="משפט קודם">→ משפט קודם</button>
+  <button id="play" class="main">▶ השמעה</button>
+  <button id="rep" title="חזרה על המשפט">↻ שוב</button>
+  <button id="next" title="משפט הבא">משפט הבא ←</button>
+  <label class="help">מהירות
+  <select id="rate"><option value="0.75">איטית</option><option value="0.9">מעט איטית</option><option value="1" selected>רגילה</option><option value="1.15">מהירה</option></select></label>
+  <span id="cnts"></span>
+  <button id="save" title="שליחת עותק ביניים של התשובות למורה">💾 שמירה</button>
+</header>
+<main>
+  <div class="note">לחיצה על משפט משמיעה אותו בקול המורה, לחיצה על מילה מתחילה ממנה. מקשים (כשלא כותבים בתיבה): רווח עצירה/המשך, חץ ימינה משפט קודם, חץ שמאלה משפט הבא. התשובות נשמרות אוטומטית בדפדפן; בסיום לוחצים "סיום ושליחה למורה".</div>
+  <div class="who"><label>שם התלמיד/ה: <input id="sname" autocomplete="off"></label>
+  <label class="help" id="recwrap"><input type="checkbox" id="recok" checked> התאמה: הקלטת תשובות בעל פה</label>
+  <span id="savedmsg" class="saved"></span></div>
+  <div id="exam"></div>
+  <div class="finish"><button class="main" id="finish">סיום ושליחה למורה</button></div>
+</main>
+</div>
+<footer class="credit">נבנה ע"י רינת והארק</footer>
+<audio id="aud" preload="auto"></audio>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyLwUJh6FFfmYPGnxrZZmdUoiMU_ivkUM3IITEkSLy84K_VKvyFL9eNqEhZsKkt7U8PFQ/exec';
+const ERRS={pass:'קוד המבחן או הסיסמה לא נכונים.',locked:'יותר מדי ניסיונות. נא לחכות 10 דקות או לקרוא למורה.',closed:'המבחן סגור. נא לפנות למורה.'};
+const gid=document.getElementById('gid'),gpass=document.getElementById('gpass'),gerr=document.getElementById('gerr'),gbtn=document.getElementById('gbtn');
+const qs=new URLSearchParams(location.search);if(qs.get('e'))gid.value=qs.get('e');
+(qs.get('e')?gpass:gid).focus();
+async function openExam(id,pass){
+  gbtn.disabled=true;gerr.textContent='טוען את המבחן… (יכול לקחת כמה שניות)';
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getExam',id,pass})});
+    const j=await r.json();
+    if(!j.ok){gerr.textContent=ERRS[j.err]||'שגיאה בטעינת המבחן. נא לקרוא למורה.';gbtn.disabled=false;sessionStorage.removeItem('mv-'+id);return;}
+    sessionStorage.setItem('mv-last',id);sessionStorage.setItem('mv-'+id,pass);
+    const bin=atob(j.audio);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    document.getElementById('aud').src=URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));
+    const cfg=Object.assign({},j.cfg,{id,pass,submitUrl:API});
+    document.getElementById('gatewrap').style.display='none';document.getElementById('app').style.display='block';
+    document.title=j.exam.title;
+    startExam(j.exam,cfg);
+  }catch(e){gerr.textContent='אין חיבור לשרת. נא לבדוק אינטרנט ולנסות שוב.';gbtn.disabled=false;}
+}
+document.getElementById('gate').onsubmit=ev=>{ev.preventDefault();openExam(gid.value.trim().toLowerCase(),gpass.value.trim());};
+{const last=sessionStorage.getItem('mv-last');const id=(qs.get('e')||last||'').toLowerCase();const p=id&&sessionStorage.getItem('mv-'+id);if(p){gid.value=id;openExam(id,p);}}
+window.addEventListener('beforeunload',e=>{if(document.getElementById('app').style.display==='block'){e.preventDefault();e.returnValue='';}});
+function startExam(EXAM,CFG){
+
+const UNITS=EXAM.units;
+const AUD=document.getElementById('aud');
+document.getElementById('ttl').textContent=EXAM.title;
+const exam=document.getElementById('exam');
+const S=[];let box=null;const FIELDS=[],ANS=[],RECS={};
+const LS=CFG.storeKey;const store=JSON.parse(localStorage.getItem(LS)||'{}');
+const ALLOW_REC=!!CFG.allowRec;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function addField(el,k,aria){el.dataset.k=k;if(aria)el.setAttribute('aria-label',aria);FIELDS.push(el);return el;}
+function sentSpan(s){
+  const sp=document.createElement('span');sp.className='s';sp.tabIndex=0;
+  const idx=S.length;const rec={s:Math.max(0,s.s-0.15),e:s.e+0.1,el:sp,words:[]};S.push(rec);
+  s.words.forEach((w,k)=>{const we=document.createElement('span');we.className='w';we.textContent=w.t;sp.appendChild(we);if(k<s.words.length-1)sp.appendChild(document.createTextNode(' '));rec.words.push({s:w.s,e:w.e,el:we});
+    we.addEventListener('click',ev=>{ev.stopPropagation();playFrom(idx,Math.max(0,w.s-0.05));});});
+  sp.addEventListener('click',()=>playFrom(idx));
+  sp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){playFrom(idx);}});
+  return sp;
+}
+function recRow(a,w){
+  if(!ALLOW_REC)return;
+  const rr=document.createElement('div');rr.className='recrow';
+  const rb=document.createElement('button');rb.className='rec';rb.type='button';rb.textContent='🎤 הקלטת תשובה';
+  const tm=document.createElement('span');tm.className='tm';
+  const pl=document.createElement('audio');pl.controls=true;pl.style.display='none';
+  const del=document.createElement('button');del.type='button';del.textContent='🗑 מחיקת הקלטה';del.style.display='none';
+  rr.append(rb,tm,pl,del);w.appendChild(rr);
+  const show=()=>{const b=RECS[a.id];if(b){pl.src=URL.createObjectURL(b);pl.style.display='';del.style.display='';rb.textContent='🎤 הקלטה מחדש';}else{pl.removeAttribute('src');pl.style.display='none';del.style.display='none';rb.textContent='🎤 הקלטת תשובה';}};
+  let mr=null,chunks=[],t0=0,iv=null;
+  rb.onclick=async()=>{
+    if(mr&&mr.state==='recording'){mr.stop();return;}
+    if(RECS[a.id]&&!confirm('להחליף את ההקלטה הקיימת?'))return;
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});AUD.pause();
+      mr=new MediaRecorder(st);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(iv);tm.textContent='';rb.classList.remove('on');
+        RECS[a.id]=new Blob(chunks,{type:mr.mimeType||'audio/webm'});idbPut(a.id,RECS[a.id]);show();updCount();};
+      mr.start();t0=Date.now();rb.classList.add('on');rb.textContent='⏹ סיום הקלטה';
+      iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);tm.textContent='מקליט/ה… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},500);
+    }catch(e){alert('אין גישה למיקרופון. יש לאשר מיקרופון בדפדפן.');}
+  };
+  del.onclick=()=>{if(confirm('למחוק את ההקלטה?')){delete RECS[a.id];idbDel(a.id);show();updCount();}};
+  w._show=show;
+}
+function makeAns(a,u){
+  const w=document.createElement('div');w.className='ans';const entry={a,el:w,u};ANS.push(entry);
+  const lb=document.createElement('label');lb.className='lbl';lb.textContent='תשובה – '+a.label;w.appendChild(lb);
+  if(a.kind==='text'){const ta=document.createElement('textarea');ta.rows=a.rows||4;addField(ta,a.id,'תשובה '+a.label);w.appendChild(ta);}
+  if(a.kind==='order'){const p=document.createElement('div');p.className='help';p.textContent='בחרו ליד כל פריט את מקומו בסדר (1 = הראשון).';w.appendChild(p);}
+  if(a.kind==='table'){const p=document.createElement('div');p.className='help';p.textContent='ממלאים את התשובות בתאים הריקים בטבלה שלמעלה.';w.appendChild(p);}
+  recRow(a,w);return w;
+}
+// tables: group consecutive rows
+const TBL={};UNITS.forEach((u,i)=>{if(u.kind==='t'){(TBL[u.tbl]=TBL[u.tbl]||[]).push(i);}});
+const tblAns=t=>{const r=TBL[t].map(i=>UNITS[i]).find(u=>u.ans&&u.ans.kind==='table');return r?r.ans:null;};
+// order groups: list items right before an order answer
+UNITS.forEach((u,i)=>{if(u.ans&&u.ans.kind==='order'){const g=[];let k=i;while(k>=0&&UNITS[k].kind==='l'){g.unshift(k);k--;}if(!g.length)g.push(i);u.ans.items=g;g.forEach((ix,n)=>{UNITS[ix].ordOf=u.ans;UNITS[ix].ordN=n;});}});
+let curTable=null;
+UNITS.forEach((u,i)=>{
+  if(!box||u.newSection){box=document.createElement('section');box.className='part';exam.appendChild(box);}
+  if(u.kind==='t'){
+    if(!curTable||curTable.tbl!==u.tbl){const t=document.createElement('table');t.className='et';box.appendChild(t);curTable={tbl:u.tbl,el:t,ri:0};}
+    const ta=tblAns(u.tbl);const tr=document.createElement('tr');const ri=curTable.ri++;
+    u.cells.forEach((c,ci)=>{const td=document.createElement(ri===0?'th':'td');
+      const ss=u.sents.filter(s=>(s.cell||0)===ci);
+      if(ss.length){ss.forEach(s=>{td.appendChild(sentSpan(s));td.appendChild(document.createTextNode(' '));});}
+      else if(ta&&ri>0&&ci>0){const inp=document.createElement('input');const head=(UNITS[TBL[u.tbl][0]].cells[ci]||'');addField(inp,ta.id+'_'+ri+'_'+ci,(u.cells[0]||'')+' – '+head);td.appendChild(inp);}
+      tr.appendChild(td);});
+    curTable.el.appendChild(tr);
+    if(u.ans)box.appendChild(makeAns(u.ans,u));
+    return;
+  }
+  curTable=null;
+  const d=document.createElement('div');d.className='u k-'+u.kind;box.appendChild(d);
+  if(u.kind==='img'){d.textContent='🖼 '+u.text;}
+  u.sents.forEach(s=>{d.appendChild(sentSpan(s));d.appendChild(document.createTextNode(' '));});
+  if(u.ordOf){const o=document.createElement('span');o.className='ord';const sel=document.createElement('select');addField(sel,u.ordOf.id+'_'+u.ordN,'מקום בסדר');const N=u.ordOf.items.length;sel.innerHTML='<option value="">מקום</option>'+Array.from({length:N},(_,k)=>`<option>${k+1}</option>`).join('');o.appendChild(sel);d.prepend(o);}
+  if(u.ans)box.appendChild(makeAns(u.ans,u));
+});
+let cur=-1,lastScroll=-1;
+const playBtn=document.getElementById('play');
+function playFrom(i,t){
+  if(i<0||i>=S.length)return;cur=i;const r=S[i];
+  AUD.currentTime=(t!==undefined&&isFinite(t)?t:r.s);AUD.play();mark();
+}
+function mark(){
+  document.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
+  if(cur<0)return;const r=S[cur];r.el.classList.add('cur');
+  const t=AUD.currentTime;const w=r.words.find(w=>t>=w.s-0.02&&t<w.e+0.05);if(w)w.el.classList.add('cur');
+}
+function tick(){
+  if(!AUD.paused){
+    const t=AUD.currentTime;
+    if(cur<0||t>S[cur].e||t<S[cur].s-0.3){
+      const i=S.findIndex(r=>t>=r.s&&t<=r.e);
+      if(i>=0&&i!==cur){cur=i;if(lastScroll!==i){lastScroll=i;S[i].el.scrollIntoView({block:'center',behavior:'smooth'});}}
+    }
+    mark();
+  }
+  playBtn.textContent=!AUD.paused?'❚❚ עצירה':'▶ השמעה';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+playBtn.onclick=()=>{if(!AUD.paused){AUD.pause();}else if(cur<0){playFrom(0);}else{AUD.play();}};
+document.getElementById('prev').onclick=()=>playFrom(Math.max(0,cur-1));
+document.getElementById('next').onclick=()=>playFrom(Math.min(S.length-1,cur+1));
+document.getElementById('rep').onclick=()=>playFrom(Math.max(0,cur));
+document.getElementById('rate').onchange=e=>{AUD.playbackRate=+e.target.value;AUD.preservesPitch=true;};
+document.addEventListener('keydown',e=>{if(['SELECT','TEXTAREA','INPUT','BUTTON','AUDIO'].includes(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();playBtn.click();}
+  else if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('prev').click();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('next').click();}});
+
+// ---- answers: autosave, recordings in IndexedDB, counters, submit ----
+const sname=document.getElementById('sname');addField(sname,'name');
+FIELDS.forEach(f=>{if(store[f.dataset.k])f.value=store[f.dataset.k];f.addEventListener('input',()=>{store[f.dataset.k]=f.value;localStorage.setItem(LS,JSON.stringify(store));savedNote();updCount();});f.addEventListener('change',()=>f.dispatchEvent(new Event('input')));});
+function savedNote(){document.getElementById('savedmsg').textContent='נשמר אוטומטית '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});}
+const recok=document.getElementById('recok');
+if(!ALLOW_REC){document.getElementById('recwrap').style.display='none';document.body.classList.add('norec');}
+else{recok.checked=store._rec!=='0';const applyRec=()=>{document.body.classList.toggle('norec',!recok.checked);store._rec=recok.checked?'1':'0';localStorage.setItem(LS,JSON.stringify(store));};recok.onchange=applyRec;applyRec();}
+let db=null;
+try{const dbo=indexedDB.open(LS,1);dbo.onupgradeneeded=()=>dbo.result.createObjectStore('r');
+dbo.onsuccess=()=>{db=dbo.result;const tx=db.transaction('r');const os=tx.objectStore('r');const rq=os.openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){RECS[c.key]=c.value;c.continue();}else{ANS.forEach(x=>x.el._show&&x.el._show());updCount();}};};}catch(e){}
+function idbPut(k,v){if(db)db.transaction('r','readwrite').objectStore('r').put(v,k);}
+function idbDel(k){if(db)db.transaction('r','readwrite').objectStore('r').delete(k);}
+function hasAns(a){if(RECS[a.id])return true;return FIELDS.some(f=>(f.dataset.k===a.id||f.dataset.k.startsWith(a.id+'_'))&&f.value.trim());}
+const CNT={};const cnts=document.getElementById('cnts');
+EXAM.parts.forEach((p,pi)=>{if(p.need){const b=document.createElement('span');b.className='badge';cnts.appendChild(b);cnts.appendChild(document.createTextNode(' '));CNT[pi]=b;}});
+function updCount(){
+  Object.entries(CNT).forEach(([pi,b])=>{const p=EXAM.parts[pi];const qs=new Set();ANS.forEach(x=>{if(String(x.a.part)===String(pi)&&x.a.q!=null&&hasAns(x.a))qs.add(x.a.q);});
+    b.textContent=(p.label?p.label+': ':'')+qs.size+' מתוך '+p.need;b.classList.toggle('over',qs.size>p.need);b.title=qs.size>p.need?('ענית על יותר מ-'+p.need+' שאלות'):'';});
+}
+updCount();
+const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
+const val=k=>{const f=FIELDS.find(f=>f.dataset.k===k);return f?f.value:'';};
+async function buildAnsHtml(name){
+  let h=`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>תשובות – ${esc(name)}</title><body style="font-family:Arial,sans-serif;max-width:800px;margin:20px auto;line-height:1.7;background:#fbf7ef;color:#23343a"><h1 style="color:#1f8a83">${esc(CFG.examName)} – תשובות</h1><p><b>שם:</b> ${esc(name)}<br><b>נשמר:</b> ${new Date().toLocaleString('he-IL')}</p>`;
+  for(const x of ANS){const a=x.a;h+=`<div style="background:#fff;border-radius:12px;padding:10px 16px;margin:12px 0"><h3 style="margin:4px 0;color:#1f8a83">${esc(a.label)}</h3>`;
+    if(a.kind==='text'){const v=val(a.id);h+=v.trim()?`<p style="white-space:pre-wrap">${esc(v)}</p>`:'<p style="color:#999">(לא נכתבה תשובה)</p>';}
+    if(a.kind==='order'){const it=a.items.map((ix,n)=>({t:UNITS[ix].text,v:val(a.id+'_'+n)}));h+='<ol>'+it.slice().sort((p,q)=>(+p.v||99)-(+q.v||99)).map(o=>`<li>${esc(o.t)}${o.v?'':' <i style="color:#c00">(לא סומן)</i>'}</li>`).join('')+'</ol>';}
+    if(a.kind==='table'){const rows=TBL[x.u.tbl].map(i=>UNITS[i]);h+='<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">';
+      rows.forEach((r,ri)=>{h+='<tr>'+r.cells.map((c,ci)=>{const tag=ri===0?'th':'td';if(c.trim())return `<${tag}>${esc(c)}</${tag}>`;return `<${tag} style="background:#f4fbf9">${esc(val(a.id+'_'+ri+'_'+ci))}</${tag}>`;}).join('')+'</tr>';});h+='</table>';}
+    if(RECS[a.id]){h+=`<p>🎤 תשובה מוקלטת:<br><audio controls src="${await b64(RECS[a.id])}"></audio></p>`;}
+    h+='</div>';}
+  h+='</body></html>';return h;
+}
+function download(h,name){const url=URL.createObjectURL(new Blob([h],{type:'text/html'}));const l=document.createElement('a');l.href=url;l.download='תשובות - '+name+'.html';document.body.appendChild(l);l.click();l.remove();}
+async function submitAns(final){
+  const name=sname.value.trim();if(!name){alert('נא למלא שם');sname.focus();return;}
+  if(final&&!confirm('לסיים את המבחן ולשלוח את התשובות למורה?'))return;
+  const btns=[document.getElementById('save'),document.getElementById('finish')];btns.forEach(b=>b.disabled=true);
+  const msg=document.getElementById('savedmsg');msg.textContent='שולח…';
+  const h=await buildAnsHtml(name);
+  if(!String(CFG.submitUrl||'').startsWith('https://')){download(h,name);msg.textContent='(אין כתובת שליחה – הקובץ ירד למחשב)';btns.forEach(b=>b.disabled=false);return;}
+  try{
+    const r=await fetch(CFG.submitUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'answer',id:CFG.id,pass:CFG.pass,name,final:!!final,html:h})});
+    const j=await r.json();if(!j.ok)throw new Error(j.err||'שגיאה');
+    msg.textContent=(final?'✓ התשובות נשלחו למייל המורה ':'✓ עותק ביניים נשמר אצל המורה ')+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+    if(final)alert('התשובות נשלחו למורה. בהצלחה!');
+  }catch(e){
+    download(h,name);msg.textContent='⚠ לא הצלחנו לשלוח (אין אינטרנט?). נשמר עותק במחשב – יש לקרוא למורה.';
+    alert('השליחה למורה נכשלה. נשמר עותק של התשובות במחשב. נא לקרוא למורה.');
+  }
+  btns.forEach(b=>b.disabled=false);
+}
+document.getElementById('save').onclick=()=>submitAns(false);document.getElementById('finish').onclick=()=>submitAns(true);
+window.__exam={S,ANS,FIELDS,buildAnsHtml,updCount};
+
+}
+</script>
+</body>
+</html>
