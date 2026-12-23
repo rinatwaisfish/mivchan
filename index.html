@@ -162,25 +162,39 @@ function sentSpan(s){
 function recRow(a,w){
   if(!ALLOW_REC)return;
   const rr=document.createElement('div');rr.className='recrow';
-  const rb=document.createElement('button');rb.className='rec';rb.type='button';rb.textContent='🎤 הקלטת תשובה';
+  const mk=(t,c)=>{const x=document.createElement('button');x.type='button';x.textContent=t;if(c)x.className=c;return x;};
+  const rb=mk('🎤 הקלטת תשובה','rec'),pz=mk('⏸ השהיה'),sp=mk('⏹ עצירה','rec on'),play=mk('▶ השמעה'),del=mk('🗑 מחיקה');
   const tm=document.createElement('span');tm.className='tm';
-  const pl=document.createElement('audio');pl.controls=true;pl.style.display='none';
-  const del=document.createElement('button');del.type='button';del.textContent='🗑 מחיקת הקלטה';del.style.display='none';
-  rr.append(rb,tm,pl,del);w.appendChild(rr);
-  const show=()=>{const b=RECS[a.id];if(b){pl.src=URL.createObjectURL(b);pl.style.display='';del.style.display='';rb.textContent='🎤 הקלטה מחדש';}else{pl.removeAttribute('src');pl.style.display='none';del.style.display='none';rb.textContent='🎤 הקלטת תשובה';}};
-  let mr=null,chunks=[],t0=0,iv=null;
+  const pl=document.createElement('audio');pl.preload='auto';
+  rr.append(rb,pz,sp,play,del,tm);w.appendChild(rr);
+  let mr=null,chunks=[],acc=0,t0=0,iv=null,dur=0;
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  const vis=(el,on)=>{el.style.display=on?'':'none';};
+  const show=()=>{const rec=mr&&mr.state!=='inactive';const b=RECS[a.id];
+    vis(rb,!rec);vis(pz,rec);vis(sp,rec);vis(play,!rec&&!!b);vis(del,!rec&&!!b);
+    rb.textContent=b?'🎤 הקלטה מחדש':'🎤 הקלטת תשובה';
+    if(!rec){if(b){if(!pl._b||pl._b!==b){pl.src=URL.createObjectURL(b);pl._b=b;}tm.textContent='✓ יש הקלטה שמורה';}else{pl.removeAttribute('src');pl._b=null;tm.textContent='';}}};
+  const tick=()=>{const s=(acc+(mr&&mr.state==='recording'?Date.now()-t0:0))/1000;tm.textContent=(mr.state==='paused'?'⏸ ההקלטה מושהית ':'🔴 מקליטה… ')+fmt(s);};
   rb.onclick=async()=>{
-    if(mr&&mr.state==='recording'){mr.stop();return;}
-    if(RECS[a.id]&&!confirm('להחליף את ההקלטה הקיימת?'))return;
+    if(RECS[a.id]&&!confirm('ההקלטה הקודמת תימחק ותוחלף בהקלטה חדשה. להמשיך?'))return;
+    pl.pause();
     try{const st=await navigator.mediaDevices.getUserMedia({audio:true});AUD.pause();
-      mr=new MediaRecorder(st);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);
-      mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(iv);tm.textContent='';rb.classList.remove('on');
-        RECS[a.id]=new Blob(chunks,{type:mr.mimeType||'audio/webm'});idbPut(a.id,RECS[a.id]);show();updCount();};
-      mr.start();t0=Date.now();rb.classList.add('on');rb.textContent='⏹ סיום הקלטה';
-      iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);tm.textContent='מקליט/ה… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},500);
+      mr=new MediaRecorder(st);chunks=[];acc=0;mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(iv);
+        const bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+        if(bl.size<200){alert('נראה שלא הוקלט כלום. בדקי שהמיקרופון מחובר ונסי שוב.');}else{RECS[a.id]=bl;idbPut(a.id,bl);}
+        mr=null;show();updCount();};
+      mr.start(1000);t0=Date.now();pz.textContent='⏸ השהיה';show();iv=setInterval(tick,300);tick();
     }catch(e){alert('אין גישה למיקרופון. יש לאשר מיקרופון בדפדפן.');}
   };
-  del.onclick=()=>{if(confirm('למחוק את ההקלטה?')){delete RECS[a.id];idbDel(a.id);show();updCount();}};
+  pz.onclick=()=>{if(!mr)return;if(mr.state==='recording'){mr.pause();acc+=Date.now()-t0;pz.textContent='▶ המשך הקלטה';}else if(mr.state==='paused'){mr.resume();t0=Date.now();pz.textContent='⏸ השהיה';}tick();};
+  sp.onclick=()=>{if(mr&&mr.state!=='inactive')mr.stop();};
+  play.onclick=()=>{if(!pl.src)return;if(pl.paused){AUD.pause();pl.play();}else{pl.pause();}};
+  pl.onplay=()=>{play.textContent='⏸ עצירת השמעה';};
+  pl.onpause=pl.onended=()=>{play.textContent='▶ השמעה';};
+  pl.ontimeupdate=()=>{if(!pl.paused)tm.textContent='🔊 '+fmt(pl.currentTime)+(isFinite(pl.duration)?' / '+fmt(pl.duration):'');};
+  del.onclick=()=>{if(confirm('למחוק את ההקלטה? אפשר להקליט מחדש אחר כך.')){pl.pause();delete RECS[a.id];idbDel(a.id);show();updCount();}};
+  show();
   w._show=show;
 }
 function makeAns(a,u){
